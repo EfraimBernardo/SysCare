@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare ADMIN — Logs &amp; Alertas de Segurança</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Logs de Auditoria &amp; Alertas de Segurança</h1>
+        <p class="page-subtitle">Monitorização de logins suspeitos, bloqueios, CSRF, uploads maliciosos e ações administrativas.</p>
+      </div>
+      <select class="form-select" id="sev-filter" style="width:auto;">
+        <option value="">Todas as severidades</option>
+        <option value="CRITICAL">CRITICAL</option>
+        <option value="WARNING">WARNING</option>
+        <option value="INFO">INFO</option>
+      </select>
+    </div>
+
+    <div id="logs-banner"></div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header"><h2 class="card-title">Alertas de Segurança</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Data</th><th>Tipo</th><th>E-mail / Alvo</th><th>IP</th><th>Descrição</th><th>Estado</th><th>Ação</th></tr></thead>
+          <tbody id="alertas-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Trilha de Auditoria</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Data</th><th>Ação</th><th>Utilizador</th><th>Entidade</th><th>IP</th><th>Severidade</th></tr></thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/logs-page.js"></script>
+</body>
+</html>

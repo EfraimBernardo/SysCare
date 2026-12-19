@@ -1,0 +1,27 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uploads (keep folder structure, ignore user files)
+backend/uploads/recepcao/*
+!backend/uploads/recepcao/.gitkeep
+backend/uploads/remoto/*
+!backend/uploads/remoto/.gitkeep
+
+# Logs & Temp
+logs/
+*.log
+.DS_Store
+Thumbs.db
+coverage/

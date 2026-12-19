@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Suporte Remoto</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Suporte Remoto</h1>
+        <p class="page-subtitle">Acesso apenas com consentimento explícito do cliente. Identificadores são mascarados no armazenamento.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="new-remoto-btn">+ Iniciar Sessão Remota</button>
+    </div>
+
+    <div id="remoto-banner"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ordem</th>
+              <th>Cliente</th>
+              <th>Ferramenta</th>
+              <th>ID Mascarado</th>
+              <th>SO</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="remoto-tbody">
+            <tr><td colspan="8" class="empty-state">A carregar sessões remotas...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="remoto-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title">Nova Sessão de Suporte Remoto</h3>
+        <button type="button" class="btn btn-sm" id="remoto-close-btn">Fechar</button>
+      </div>
+      <form id="remoto-form">
+        <div class="modal-body form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="rem-ordem">Ordem Remota *</label>
+            <select class="form-select" id="rem-ordem" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rem-ferramenta">Ferramenta *</label>
+            <select class="form-select" id="rem-ferramenta" required>
+              <option value="ANYDESK">AnyDesk</option>
+              <option value="TEAMVIEWER">TeamViewer</option>
+              <option value="RUSTDESK">RustDesk</option>
+              <option value="OUTRA">Outra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rem-id">Identificador da Sessão *</label>
+            <input class="form-input" id="rem-id" required maxlength="40" placeholder="Ex.: 987 654 321 (será mascarado)">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="rem-so">Sistema Operativo</label>
+            <input class="form-input" id="rem-so" maxlength="80" placeholder="Ex.: Windows 11 Pro 24H2">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="rem-notas">Notas da Intervenção</label>
+            <textarea class="form-textarea" id="rem-notas" maxlength="1000"></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="check-item">
+              <input type="checkbox" id="rem-consent" required>
+              <span>Confirmo que o cliente concedeu consentimento explícito para acesso remoto.</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-teal">Iniciar Sessão</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="remoto-anexo-modal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="card-title" id="remoto-anexo-title">Enviar Anexo Remoto</h3>
+        <button type="button" class="btn btn-sm" id="remoto-anexo-close-btn">Fechar</button>
+      </div>
+      <form id="remoto-anexo-form">
+        <div class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+          <p class="cell-sub" style="margin:0;">Formatos aceites: JPG, PNG, WEBP, PDF ou TXT (máx. 5 MB). Validados por magic bytes no servidor.</p>
+          <input class="form-input" type="file" id="remoto-anexo-input" accept=".jpg,.jpeg,.png,.webp,.pdf,.txt" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Enviar Anexo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/remoto-page.js"></script>
+</body>
+</html>

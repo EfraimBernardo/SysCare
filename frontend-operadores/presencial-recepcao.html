@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Receção Presencial</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Receção Presencial &amp; Registo Fotográfico</h1>
+        <p class="page-subtitle">Valide o estado físico, envie fotografias (JPG/PNG/WEBP até 5 MB) e entregue o QR Code ao cliente.</p>
+      </div>
+      <select class="form-select" id="ordem-selector" style="max-width:320px;"></select>
+    </div>
+
+    <div id="recepcao-banner"></div>
+
+    <section class="dashboard-grid" id="recepcao-content" style="display:none;">
+      <div class="sidebar-stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="ord-title">Ordem</h2>
+            <span id="ord-status"></span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div><span class="cell-sub">Cliente</span><strong id="ord-cliente"></strong></div>
+              <div><span class="cell-sub">Equipamento</span><strong id="ord-equipamento"></strong></div>
+              <div><span class="cell-sub">Acessórios</span><span id="ord-acessorios"></span></div>
+              <div><span class="cell-sub">Nº Série</span><span id="ord-serial"></span></div>
+              <div class="form-group full"><span class="cell-sub">Problema Relatado</span><span id="ord-problema"></span></div>
+              <div class="form-group full"><span class="cell-sub">Estado Físico</span><span id="ord-fisico"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Fotografias de Receção</h2>
+          </div>
+          <div class="card-body">
+            <form id="upload-foto-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+              <input class="form-input" type="file" id="foto-input" accept=".jpg,.jpeg,.png,.webp" required style="max-width:360px;">
+              <button type="submit" class="btn btn-teal">Carregar Fotografia</button>
+            </form>
+            <div id="anexos-list" class="alert-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar-stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">QR Code do Cliente</h2>
+          </div>
+          <div class="card-body qr-preview">
+            <img id="qr-img" alt="QR Code da Ordem">
+            <a id="qr-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Ver Tracking Público</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="js/presencial-page.js"></script>
+</body>
+</html>

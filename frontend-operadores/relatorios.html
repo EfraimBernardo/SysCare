@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Relatórios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Relatórios Operacionais &amp; Financeiros</h1>
+        <p class="page-subtitle">Acesso exclusivo a Gestores e Administradores.</p>
+      </div>
+    </div>
+
+    <div id="rel-banner"></div>
+
+    <div class="form-grid" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Ordens por Estado</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Estado</th><th>Quantidade</th><th>Valor Total</th></tr></thead>
+            <tbody id="rep-estado"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Desempenho por Modalidade</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Modalidade</th><th>Qtd</th><th>Receita Paga</th><th>Valor Previsto</th></tr></thead>
+            <tbody id="rep-modalidade"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Produtividade dos Técnicos</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Técnico</th><th>Atribuídas</th><th>Concluídas</th></tr></thead>
+            <tbody id="rep-tecnicos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">Peças Mais Utilizadas</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>SKU</th><th>Peça</th><th>Unidades</th><th>Receita</th></tr></thead>
+            <tbody id="rep-pecas"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/relatorios-page.js"></script>
+</body>
+</html>

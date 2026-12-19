@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Nova Ordem de Serviço</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Abrir Nova Ordem de Serviço</h1>
+        <p class="page-subtitle">Os preços finais, IVA e QR Code são sempre calculados e validados no servidor.</p>
+      </div>
+      <a href="presencial-recepcao.html" class="btn">Ir para Receção Presencial</a>
+    </div>
+
+    <div id="ordem-banner"></div>
+
+    <form id="nova-ordem-form" class="card">
+      <div class="card-body form-grid">
+        <div class="form-group">
+          <label class="form-label" for="tipo">Modalidade *</label>
+          <select class="form-select" id="tipo" required>
+            <option value="PRESENCIAL">Presencial (Receção + Checklist)</option>
+            <option value="REMOTA">Remota (Suporte SO)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prioridade">Prioridade *</label>
+          <select class="form-select" id="prioridade" required>
+            <option value="BAIXA">Baixa</option>
+            <option value="NORMAL" selected>Normal</option>
+            <option value="ALTA">Alta</option>
+            <option value="URGENTE">Urgente</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cliente_id">Cliente *</label>
+          <select class="form-select" id="cliente_id" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tecnico_id">Técnico Atribuído</label>
+          <select class="form-select" id="tecnico_id">
+            <option value="">Atribuir depois</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="equipamento_tipo">Tipo de Equipamento *</label>
+          <input class="form-input" id="equipamento_tipo" required maxlength="80" placeholder="Ex.: Portátil, Desktop, All-in-One">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="marca">Marca</label>
+          <input class="form-input" id="marca" maxlength="80" placeholder="Ex.: HP, Apple, Lenovo, Dell">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modelo">Modelo</label>
+          <input class="form-input" id="modelo" maxlength="100" placeholder="Ex.: Pavilion 15">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="numero_serie">Número de Série</label>
+          <input class="form-input" id="numero_serie" maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="acessorios">Acessórios Entregues</label>
+          <input class="form-input" id="acessorios" maxlength="255" placeholder="Ex.: Carregador original, bolsa">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="previsao_entrega">Previsão de Entrega</label>
+          <input class="form-input" type="date" id="previsao_entrega">
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label" for="estado_fisico">Estado Físico Observado</label>
+          <input class="form-input" id="estado_fisico" maxlength="1000" placeholder="Ex.: Riscos superficiais, sem amolgadelas">
+        </div>
+
+        <div class="form-group full">
+          <label class="form-label" for="problema_relatado">Problema Relatado pelo Cliente *</label>
+          <textarea class="form-textarea" id="problema_relatado" required minlength="5" maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group full" id="checklist-section">
+          <span class="form-label" style="margin-bottom:6px;display:block;">Checklist de Receção Presencial</span>
+          <div class="checklist-grid">
+            <label class="check-item"><input type="checkbox" id="chk-liga" checked> Liga normalmente</label>
+            <label class="check-item"><input type="checkbox" id="chk-ecra" checked> Ecrã intacto</label>
+            <label class="check-item"><input type="checkbox" id="chk-teclado" checked> Teclado/Rato OK</label>
+            <label class="check-item"><input type="checkbox" id="chk-carregador"> Carregador entregue</label>
+            <label class="check-item"><input type="checkbox" id="chk-bateria" checked> Bateria carrega</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="dashboard.html" class="btn">Cancelar</a>
+        <button type="submit" class="btn btn-primary" id="submit-ordem-btn">Criar Ordem &amp; Gerar QR Code</button>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/nova-ordem-page.js"></script>
+</body>
+</html>

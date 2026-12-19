@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Clientes</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Gestão de Clientes</h1>
+        <p class="page-subtitle">Registe e consulte clientes e respetivo histórico de ordens.</p>
+      </div>
+      <div class="toolbar">
+        <input class="form-input" type="search" id="search-input" placeholder="Pesquisar nome, telefone ou NIF...">
+        <button type="button" class="btn btn-primary" id="new-client-btn">+ Novo Cliente</button>
+      </div>
+    </div>
+
+    <div id="clientes-banner"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>NIF</th>
+              <th>Morada</th>
+              <th>Ordens</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="clientes-tbody">
+            <tr><td colspan="7" class="empty-state">A carregar clientes...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="cliente-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="cliente-modal-title">Novo Cliente</h3>
+        <button type="button" class="btn btn-sm" id="cliente-cancel-btn">Fechar</button>
+      </div>
+      <form id="cliente-form">
+        <div class="modal-body form-grid">
+          <div class="form-group full">
+            <label class="form-label" for="cli-nome">Nome Completo *</label>
+            <input class="form-input" id="cli-nome" required maxlength="150">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-telefone">Telefone *</label>
+            <input class="form-input" id="cli-telefone" required maxlength="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-email">E-mail</label>
+            <input class="form-input" type="email" id="cli-email" maxlength="160">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-nif">NIF</label>
+            <input class="form-input" id="cli-nif" maxlength="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cli-morada">Morada</label>
+            <input class="form-input" id="cli-morada" maxlength="255">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="cli-notas">Notas</label>
+            <textarea class="form-textarea" id="cli-notas" maxlength="1000"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/clientes-page.js"></script>
+</body>
+</html>

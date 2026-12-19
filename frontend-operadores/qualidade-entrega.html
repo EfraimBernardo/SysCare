@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare — Qualidade &amp; Entrega</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Controlo de Qualidade &amp; Entrega</h1>
+        <p class="page-subtitle">Valide os testes finais, acompanhe o histórico e conclua a entrega ao cliente.</p>
+      </div>
+      <select class="form-select" id="ordem-selector" style="max-width:340px;"></select>
+    </div>
+
+    <div id="qc-banner"></div>
+
+    <section class="dashboard-grid" id="qc-content" style="display:none;">
+      <div class="sidebar-stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="qc-ord-title">Ordem</h2>
+            <span id="qc-ord-status"></span>
+          </div>
+          <div class="card-body">
+            <div class="form-grid" style="margin-bottom:16px;">
+              <div><span class="cell-sub">Cliente</span><strong id="qc-cliente"></strong></div>
+              <div><span class="cell-sub">Equipamento</span><strong id="qc-equipamento"></strong></div>
+              <div><span class="cell-sub">Total Final (Servidor)</span><strong id="qc-total"></strong></div>
+              <div><span class="cell-sub">Pagamento</span><span id="qc-pago"></span></div>
+            </div>
+
+            <form id="qc-form">
+              <span class="form-label" style="display:block;margin-bottom:8px;">Checklist de Qualidade (QC)</span>
+              <div class="checklist-grid" style="margin-bottom:14px;">
+                <label class="check-item"><input type="checkbox" id="qc-liga"> Liga corretamente</label>
+                <label class="check-item"><input type="checkbox" id="qc-estavel"> Sistema estável</label>
+                <label class="check-item"><input type="checkbox" id="qc-temp"> Temperatura OK</label>
+                <label class="check-item"><input type="checkbox" id="qc-limpeza"> Limpeza efetuada</label>
+                <label class="check-item"><input type="checkbox" id="qc-dados"> Dados preservados</label>
+                <label class="check-item"><input type="checkbox" id="qc-carga"> Carregamento testado</label>
+              </div>
+              <div class="form-group" style="margin-bottom:14px;">
+                <label class="form-label" for="qc-obs">Observações</label>
+                <textarea class="form-textarea" id="qc-obs" maxlength="1000"></textarea>
+              </div>
+              <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button type="button" class="btn btn-danger" id="qc-reprovar-btn">Registar Reprovação</button>
+                <button type="submit" class="btn btn-teal">Aprovar QC</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Histórico de Estados</h2></div>
+          <div class="card-body">
+            <div class="timeline" id="qc-timeline"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar-stack">
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Concluir Entrega</h2></div>
+          <form id="entrega-form" class="card-body">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label" for="recebido-por">Nome de quem levantou *</label>
+              <input class="form-input" id="recebido-por" required maxlength="120" placeholder="Nome completo">
+            </div>
+            <button type="submit" class="btn btn-primary" id="entrega-btn" style="width:100%;">Marcar como Entregue</button>
+            <p class="cell-sub" style="margin-top:8px;">Nota: A confirmação de pagamento é processada exclusivamente via webhook assinado ou back-office financeiro.</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">QR Code</h2></div>
+          <div class="card-body qr-preview">
+            <img id="qc-qr-img" alt="QR Code da Ordem">
+            <a id="qc-qr-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Abrir Tracking</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="js/qc-page.js"></script>
+</body>
+</html>

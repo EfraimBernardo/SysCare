@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare ADMIN — Supervisão de Ordens</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Supervisão Global de Ordens</h1>
+        <p class="page-subtitle">Visibilidade total sobre todas as ordens presenciais e remotas.</p>
+      </div>
+      <div class="toolbar">
+        <input class="form-input" type="search" id="ord-q" placeholder="Pesquisar ordem ou cliente...">
+        <select class="form-select" id="ord-tipo" style="width:auto;">
+          <option value="">Todas as modalidades</option>
+          <option value="PRESENCIAL">Presencial</option>
+          <option value="REMOTA">Remota</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="ord-banner"></div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nº Ordem</th>
+              <th>Cliente</th>
+              <th>Equipamento</th>
+              <th>Modalidade</th>
+              <th>Técnico</th>
+              <th>Estado</th>
+              <th>Total (Servidor)</th>
+              <th>Pagamento</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="adm-ordens-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/ordens-page.js"></script>
+</body>
+</html>

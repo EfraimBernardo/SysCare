@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000 http://127.0.0.1:3000; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'self';">
+  <title>SysCare ADMIN — Visão Geral</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="app-header" id="app-header"></header>
+
+  <main class="page-container">
+    <div id="admin-dash-banner"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Ordens Ativas</span>
+          <span class="kpi-icon blue">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="adm-ativas">—</div>
+        <div class="kpi-meta" id="adm-total-ordens">Total: —</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Receita Paga</span>
+          <span class="kpi-icon green">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="adm-receita" style="font-size:23px;">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Utilizadores Ativos</span>
+          <span class="kpi-icon blue">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="adm-users">—</div>
+        <div class="kpi-meta" id="adm-bloqueados">Bloqueados: —</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Alertas de Segurança</span>
+          <span class="kpi-icon red">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </span>
+        </div>
+        <div class="kpi-value" id="adm-alertas">—</div>
+        <div class="kpi-meta" id="adm-stock">Stock baixo: —</div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Logs de Auditoria Recentes</h2>
+          <a href="logs.html" class="btn btn-sm">Ver todos</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Data</th><th>Ação</th><th>Utilizador</th><th>IP</th><th>Severidade</th></tr></thead>
+            <tbody id="adm-logs-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="sidebar-stack">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Alertas Suspeitos</h2>
+            <a href="logs.html" style="font-size:12px;color:#DC2626;font-weight:600;">Resolver</a>
+          </div>
+          <div class="card-body">
+            <div class="alert-list" id="adm-alerts-list"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard-page.js"></script>
+</body>
+</html>
